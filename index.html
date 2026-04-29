@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>marketRafIK — Кроссовки мечты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-content">
+            <h1 class="logo">marketRafIK 👟</h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="#cart" class="cart-btn">Корзина (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Лучшие кроссовки — в один клик</h2>
+                <p>Оригинальные модели от Nike, Adidas, Puma и других брендов с быстрой доставкой по России</p>
+                <a href="#catalog" class="btn">Выбрать кроссовки</a>
+            </div>
+        </section>
+
+        <!-- Каталог -->
+        <section id="catalog" class="catalog">
+            <div class="container">
+                <h3>Популярные модели</h3>
+                <div class="products-grid">
+                    
+                    <!-- Товар 1 -->
+                    <article class="product-card">
+                        <div class="product-img">👟</div>
+                        <h4>Nike Air Force 1</h4>
+                        <p class="desc">Классические кроссовки для повседневной носки</p>
+                        <p class="price">8 490 ₽</p>
+                        <button class="buy-btn" data-price="8490">В корзину</button>
+                    </article>
+
+                    <!-- Товар 2 -->
+                    <article class="product-card">
+                        <div class="product-img">👟</div>
+                        <h4>Adidas Ultraboost</h4>
+                        <p class="desc">Максимальная амортизация для бега и прогулок</p>
+                        <p class="price">9 990 ₽</p>
+                        <button class="buy-btn" data-price="9990">В корзину</button>
+                    </article>
+
+                    <!-- Товар 3 -->
+                    <article class="product-card">
+                        <div class="product-img">👟</div>
+                        <h4>Puma RS-X</h4>
+                        <p class="desc">Яркий дизайн и комфорт на каждый день</p>
+                        <p class="price">6 790 ₽</p>
+                        <button class="buy-btn" data-price="6790">В корзину</button>
+                    </article>
+
+                    <!-- Товар 4 -->
+                    <article class="product-card">
+                        <div class="product-img">👟</div>
+                        <h4>New Balance 574</h4>
+                        <p class="desc">Легендарная модель в ретро-стиле</p>
+                        <p class="price">7 290 ₽</p>
+                        <button class="buy-btn" data-price="7290">В корзину</button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section id="about" class="about">
+            <div class="container">
+                <h3>Почему marketRafIK?</h3>
+                <ul class="advantages">
+                    <li>✅ Только оригинальная продукция</li>
+                    <li>✅ Проверка качества перед отправкой</li>
+                    <li>✅ Бесплатная доставка от 5 000 ₽</li>
+                    <li>✅ Возврат в течение 14 дней</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer id="contacts" class="footer">
+        <div class="container">
+            <p><strong>marketRafIK</strong> — ваш надёжный маркетплейс кроссовок</p>
+            <p>📞 +7 (999) 123-45-67 | ✉️ support@marketrafik.ru</p>
+            <p class="copyright">&copy; 2024 marketRafIK. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Простой скрипт для корзины -->
+    <script>
+        const buttons = document.querySelectorAll('.buy-btn');
+        const cartCount = document.getElementById('cart-count');
+        let count = 0;
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                count++;
+                cartCount.textContent = count;
+                btn.textContent = 'Добавлено! ✓';
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.textContent = 'В корзину';
+                    btn.disabled = false;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
